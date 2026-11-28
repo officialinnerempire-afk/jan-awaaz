@@ -8,7 +8,7 @@ GitHub repo: https://github.com/officialinnerempire-afk/jan-awaaz
 - [x] ~300+ lines code (716 lines committed)
 - [ ] YouTube demo public/unlisted (≤3 min)
 - [x] Pitch deck PDF (`deck.pdf`) — problem/users, solution, risks, launch
-- [ ] Live link optional (bonus)
+- [x] Live link (bonus): https://jan-awaaz-2026.web.app
 - [ ] Form: project name (Jan Awaaz), theme (Civic), state, basis
 - [ ] 4 confirmations ticked
 - [ ] Submit once
