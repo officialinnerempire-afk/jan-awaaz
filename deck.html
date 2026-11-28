@@ -2,68 +2,159 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Jan Awaaz - Pitch Deck</title>
+<title>Jan Awaaz — Pitch Deck</title>
 <style>
-  body { font-family: Arial, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
-  .slide { width: 100%; height: 100vh; padding: 60px; box-sizing: border-box; page-break-after: always; display: flex; flex-direction: column; justify-content: center; }
-  h1 { font-size: 42px; color: #22c55e; margin-bottom: 20px; }
-  h2 { font-size: 30px; color: #3b82f6; margin-bottom: 16px; }
-  p, li { font-size: 20px; line-height: 1.6; }
-  ul { margin: 10px 0 0 24px; }
-  .tag { font-size: 16px; color: #94a3b8; margin-top: 10px; }
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #0f172a; background: #e2e8f0; }
+  .slide {
+    width: 297mm; height: 210mm; padding: 13mm 15mm;
+    page-break-after: always; position: relative; overflow: hidden;
+    background: #f8fafc;
+  }
+  .slide:last-child { page-break-after: auto; }
+  .kicker { font-size: 10pt; letter-spacing: 2px; color: #2563eb; font-weight: 700; text-transform: uppercase; }
+  h1 { font-size: 34pt; margin: 6mm 0 3mm; line-height: 1.05; }
+  h2 { font-size: 22pt; margin: 4mm 0 5mm; }
+  p { font-size: 12pt; line-height: 1.5; margin: 3mm 0; }
+  .muted { color: #475569; }
+  .cover { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%); color: white; }
+  .cover h1 { color: #86efac; font-size: 40pt; }
+  .cover .tagline { font-size: 16pt; max-width: 190mm; }
+  .pill { display: inline-block; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.35);
+          padding: 2mm 5mm; border-radius: 20px; font-size: 10pt; margin: 2mm 2mm 0 0; }
+  .footer { position: absolute; bottom: 8mm; left: 15mm; right: 15mm; font-size: 9pt; color: #64748b;
+            border-top: 1px solid #cbd5e1; padding-top: 3mm; }
+  .cover .footer { color: #cbd5e1; border-color: rgba(255,255,255,.25); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; }
+  .card { background: white; border: 1px solid #dbe3ee; border-radius: 4mm; padding: 6mm; box-shadow: 0 2px 6px rgba(15,23,42,.05); }
+  .card h3 { font-size: 13pt; margin: 0 0 3mm; color: #1d4ed8; }
+  ul { margin: 2mm 0 0 6mm; padding: 0; font-size: 12pt; line-height: 1.55; }
+  li { margin-bottom: 2mm; }
+  .bigstat { font-size: 30pt; font-weight: 800; color: #2563eb; }
+  .flow { display: flex; align-items: stretch; gap: 2mm; margin-top: 6mm; }
+  .step { flex: 1; background: white; border: 2px solid #bfdbfe; border-radius: 3mm; padding: 4mm 2mm;
+          text-align: center; font-size: 10pt; font-weight: 600; min-height: 30mm; }
+  .step .ic { display: block; font-size: 20pt; margin-bottom: 2mm; }
+  .arrow { align-self: center; color: #2563eb; font-size: 16pt; font-weight: bold; }
+  .highlight { border-color: #16a34a; background: #f0fdf4; }
+  .note { margin-top: 6mm; background: #eff6ff; border-left: 5px solid #2563eb; padding: 4mm 5mm; font-size: 11pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 11pt; margin-top: 4mm; }
+  th, td { border: 1px solid #cbd5e1; padding: 3mm 4mm; text-align: left; vertical-align: top; }
+  th { background: #1e40af; color: white; }
+  .good { color: #15803d; font-weight: 600; }
+  .riskgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 4mm; }
+  .risk { background: white; border: 1px solid #fed7aa; border-left: 5px solid #f97316; border-radius: 3mm; padding: 4mm 5mm; }
+  .risk b { color: #c2410c; font-size: 11pt; }
+  .risk p { font-size: 10pt; margin: 2mm 0 0; }
+  .road { display: flex; gap: 3mm; margin-top: 6mm; }
+  .phase { flex: 1; background: white; border-top: 6px solid #2563eb; border-radius: 3mm; padding: 5mm; box-shadow: 0 2px 6px rgba(15,23,42,.05); }
+  .phase h3 { margin: 0 0 2mm; font-size: 12pt; color: #1d4ed8; }
+  .phase p { font-size: 10pt; }
 </style>
 </head>
 <body>
 
-<div class="slide">
+<!-- 1 COVER -->
+<div class="slide cover">
+  <div class="kicker" style="color:#93c5fd">Scaler × Wispr Flow · India Runs on Voice · Round 2</div>
   <h1>Jan Awaaz</h1>
-  <h2>Voice-First Civic Complaint Filing</h2>
-  <p>Empowering citizens who struggle with forms to report civic issues by speaking in their own language.</p>
-  <p class="tag">Scaler × Wispr Flow — India Runs on Voice (Round 2)</p>
+  <div class="tagline">Voice-first civic complaint filing for citizens who cannot fill forms — report a local issue by speaking, in your own language, and get a reference number.</div>
+  <div style="margin-top:8mm">
+    <span class="pill">Track: Civic Services</span>
+    <span class="pill">Mode: Solo</span>
+    <span class="pill">Prototype: one core flow</span>
+  </div>
+  <div class="footer">Jan Awaaz · Voice is the main way in · No forms, no typing, no secret keys</div>
 </div>
 
+<!-- 2 PROBLEM -->
 <div class="slide">
-  <h2>1. Problem & Users</h2>
-  <ul>
-    <li>Many citizens cannot fill written forms or navigate apps.</li>
-    <li>Civic complaint filing is slow, confusing, and language-dependent.</li>
-    <li>People depend on others to report local issues.</li>
-    <li>Voice is the most natural interface for Bharat.</li>
-  </ul>
+  <div class="kicker">01 · Problem & Users</div>
+  <h2>Forms exclude the people who need services most</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Who faces this</h3>
+      <ul>
+        <li>First-generation / low-literacy citizens</li>
+        <li>Elderly users uncomfortable with apps</li>
+        <li>Speakers of regional languages</li>
+        <li>Anyone in a hurry at a public kiosk</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What goes wrong today</h3>
+      <ul>
+        <li>Long forms, wrong dropdowns, confusing fields</li>
+        <li>Need someone else to type for them</li>
+        <li>Language mismatch with official portals</li>
+        <li>No clear confirmation or tracking</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>Insight:</b> India has a billion voices. Voice is the most natural interface for Bharat — not an extra feature.</div>
+  <div class="footer">Jan Awaaz · Round 2 pitch deck</div>
 </div>
 
+<!-- 3 SOLUTION -->
 <div class="slide">
-  <h2>2. Voice-First Solution</h2>
-  <ul>
-    <li>Choose language (Hindi / English)</li>
-    <li>Speak issue type, complaint, and location</li>
-    <li>App reads back details for confirmation</li>
-    <li>Consent + submit → reference number</li>
-    <li>Status check by voice or text</li>
-    <li>Text fallback always available</li>
-  </ul>
+  <div class="kicker">02 · Voice-First Solution</div>
+  <h2>One core flow: speak → confirm → submit → track</h2>
+  <div class="flow">
+    <div class="step"><span class="ic">🌐</span>Language<br>Hindi / English</div><span class="arrow">→</span>
+    <div class="step"><span class="ic">🎤</span>Issue type<br>“सड़क / गड्ढा”</div><span class="arrow">→</span>
+    <div class="step"><span class="ic">🗣️</span>Complaint<br>voice</div><span class="arrow">→</span>
+    <div class="step"><span class="ic">📍</span>Location<br>voice</div><span class="arrow">→</span>
+    <div class="step highlight"><span class="ic">🔊</span>Read-back<br>+ consent</div><span class="arrow">→</span>
+    <div class="step"><span class="ic">🎫</span>Reference<br>number</div><span class="arrow">→</span>
+    <div class="step"><span class="ic">🔎</span>Status<br>check</div>
+  </div>
+  <div class="note"><b>Trust layer:</b> app reads everything back before consent. <b>Fallback:</b> text input always available for noisy spaces or mic errors.</div>
+  <div class="footer">Jan Awaaz · Round 2 pitch deck</div>
 </div>
 
+<!-- 4 WHY VOICE -->
 <div class="slide">
-  <h2>3. Dependencies & Risks</h2>
-  <ul>
-    <li>Speech recognition accuracy for accents/noise</li>
-    <li>Microphone permission and device availability</li>
-    <li>Shared-device privacy in public spaces</li>
-    <li>Network dependency for speech service</li>
-    <li>Mitigation: text fallback, clear error states, read-back confirmation</li>
-  </ul>
+  <div class="kicker">03 · Why voice is meaningfully better</div>
+  <h2>Same task, radically simpler</h2>
+  <table>
+    <tr><th>Step</th><th>Today (form/app)</th><th>Jan Awaaz (voice)</th></tr>
+    <tr><td>Entry</td><td>Read instructions, pick language, sign up</td><td class="good">Choose language, press Speak</td></tr>
+    <tr><td>Complaint</td><td>Type paragraphs into small fields</td><td class="good">Say it naturally in own words</td></tr>
+    <tr><td>Location</td><td>Search dropdown, enter ward code</td><td class="good">Say “Ward 12, Gandhi Chowk”</td></tr>
+    <tr><td>Confirmation</td><td>Re-read own typing, hope it is right</td><td class="good">App reads back before submit</td></tr>
+    <tr><td>Tracking</td><td>Remember portal + login</td><td class="good">Speak or paste reference number</td></tr>
+  </table>
+  <div class="note">Voice removes the typing barrier, keeps the citizen in their mother tongue, and gives an audible confirmation loop.</div>
+  <div class="footer">Jan Awaaz · Round 2 pitch deck</div>
 </div>
 
+<!-- 5 RISKS -->
 <div class="slide">
-  <h2>4. Launch Plan</h2>
-  <ul>
-    <li>Pilot in one city with one issue type</li>
-    <li>Collect real user feedback</li>
-    <li>Improve recognition and UX</li>
-    <li>Expand to more cities and issue types</li>
-    <li>Add backend persistence and admin view at finale</li>
-  </ul>
+  <div class="kicker">04 · Dependencies & Risks</div>
+  <h2>What could fail — and the mitigation</h2>
+  <div class="riskgrid">
+    <div class="risk"><b>Accent / noise</b><p>Recognition may mishear. Mitigation: read-back + text fallback.</p></div>
+    <div class="risk"><b>Mic permission</b><p>Browser/OS may block. Mitigation: clear error + retry instructions.</p></div>
+    <div class="risk"><b>Shared-device privacy</b><p>Public kiosks. Mitigation: consent step, short audio, no storage of raw voice.</p></div>
+    <div class="risk"><b>Network dependency</b><p>Speech service needs internet. Mitigation: text fallback works offline.</p></div>
+  </div>
+  <div class="note"><b>Dependencies:</b> Web Speech API (browser), no API keys, Docker/nginx for one-command start. Complaints currently stay in local storage — backend integration is the finale scope.</div>
+  <div class="footer">Jan Awaaz · Round 2 pitch deck</div>
+</div>
+
+<!-- 6 LAUNCH -->
+<div class="slide">
+  <div class="kicker">05 · Launch Plan</div>
+  <h2>Start narrow, prove impact, then scale</h2>
+  <div class="road">
+    <div class="phase"><h3>1 · Pilot</h3><p>One city, one issue type, 20 real users at a ward office / community centre.</p></div>
+    <div class="phase"><h3>2 · Measure</h3><p>Completion rate, time to file, error rate, user confidence after read-back.</p></div>
+    <div class="phase"><h3>3 · Improve</h3><p>Fine-tune keywords, add languages, reduce mis-recognition.</p></div>
+    <div class="phase"><h3>4 · Scale</h3><p>More cities + issue types; backend routes complaints to municipal portal.</p></div>
+  </div>
+  <div class="note"><b>Finale extension (24h):</b> persistent backend, admin view to see/route complaints, real-user testing, and a 2-minute pitch.</div>
+  <div class="footer">Jan Awaaz · Round 2 pitch deck · github.com/officialinnerempire-afk/jan-awaaz</div>
 </div>
 
 </body>
