@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jan Awaaz — Voice-First Civic Complaint</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🔊</span>
+      <div>
+        <h1>Jan Awaaz</h1>
+        <p>Voice-first civic complaint filing</p>
+      </div>
+    </div>
+    <div class="lang">
+      <label for="lang">Language</label>
+      <select id="lang">
+        <option value="hi-IN">Hindi</option>
+        <option value="en-IN">English</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="step-welcome">
+      <h2>Welcome</h2>
+      <p id="welcomeText">Report a civic issue by speaking. No forms, no typing.</p>
+      <div class="actions">
+        <button id="startBtn" class="primary">Start a complaint</button>
+        <button id="statusBtn" class="ghost">Check status</button>
+      </div>
+      <p class="note" id="supportNote"></p>
+    </section>
+
+    <section class="card hidden" id="step-issue">
+      <h2>What is the issue?</h2>
+      <p>Choose or speak the issue type.</p>
+      <div class="issue-grid" id="issueGrid"></div>
+      <div class="voice-row">
+        <button id="issueVoiceBtn" class="voice">🎤 Speak issue type</button>
+        <span id="issueTranscript" class="transcript"></span>
+      </div>
+      <div class="actions">
+        <button id="issueBack" class="ghost">Back</button>
+        <button id="issueNext" class="primary" disabled>Next</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="step-complaint">
+      <h2>Describe the complaint</h2>
+      <p>Press the mic and speak. You can edit the text after.</p>
+      <div class="voice-row">
+        <button id="complaintVoiceBtn" class="voice big">🎤 Speak</button>
+        <span id="complaintStatus" class="status"></span>
+      </div>
+      <textarea id="complaintText" rows="4" placeholder="Your complaint will appear here..."></textarea>
+      <div class="actions">
+        <button id="complaintBack" class="ghost">Back</button>
+        <button id="complaintNext" class="primary" disabled>Next</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="step-location">
+      <h2>Where is the issue?</h2>
+      <p>Speak the area, ward or landmark.</p>
+      <div class="voice-row">
+        <button id="locationVoiceBtn" class="voice">🎤 Speak location</button>
+        <span id="locationStatus" class="status"></span>
+      </div>
+      <input id="locationText" type="text" placeholder="Area / ward / landmark" />
+      <div class="actions">
+        <button id="locationBack" class="ghost">Back</button>
+        <button id="locationNext" class="primary" disabled>Next</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="step-review">
+      <h2>Review and confirm</h2>
+      <div class="review" id="reviewBox"></div>
+      <div class="voice-row">
+        <button id="readBackBtn" class="voice">🔊 Read back</button>
+      </div>
+      <label class="consent">
+        <input type="checkbox" id="consentBox" />
+        <span>I consent to share these details with the municipal office.</span>
+      </label>
+      <div class="actions">
+        <button id="reviewBack" class="ghost">Back</button>
+        <button id="submitBtn" class="primary" disabled>Submit complaint</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="step-success">
+      <h2>Complaint submitted</h2>
+      <div class="success">
+        <p>Your reference number:</p>
+        <div class="ref" id="refNumber"></div>
+        <p id="successText">Save this number to check status later.</p>
+      </div>
+      <div class="actions">
+        <button id="newBtn" class="primary">New complaint</button>
+        <button id="statusFromSuccess" class="ghost">Check status</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="step-status">
+      <h2>Check status</h2>
+      <p>Speak or type your reference number.</p>
+      <div class="voice-row">
+        <button id="statusVoiceBtn" class="voice">🎤 Speak reference</button>
+        <span id="statusVoiceStatus" class="status"></span>
+      </div>
+      <input id="statusInput" type="text" placeholder="AWZ-..." />
+      <button id="statusCheckBtn" class="primary">Check</button>
+      <div id="statusResult" class="result"></div>
+      <div class="actions">
+        <button id="statusBack" class="ghost">Back</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="step-error">
+      <h2>Something went wrong</h2>
+      <p id="errorText"></p>
+      <div class="actions">
+        <button id="errorBack" class="primary">Back to start</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Shared-device tip: use headphones in public spaces. A text fallback is always available.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
